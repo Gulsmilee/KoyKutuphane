@@ -1,0 +1,65 @@
+KÖY OKULU KÜTÜPHANESİ — KURULUM KILAVUZU
+==========================================
+
+PROJE KLASÖR YAPISI
+-------------------
+KoyKutuphane/
+├── lib/
+│   └── sqlite-jdbc.jar          ← BURAYA KOY (indirme linki aşağıda)
+├── src/main/java/com/koykutuphane/
+│   ├── Main.java                        (1) Giriş noktası
+│   ├── db/
+│   │   ├── GenelDAO.java                (2) interface  — CRUD sözleşmesi
+│   │   ├── DatabaseManager.java         (3) class      — Singleton, SQLite
+│   │   ├── KitapDAO.java                (4) class      — implements GenelDAO
+│   │   ├── KullaniciDAO.java            (5) class      — implements GenelDAO
+│   │   └── OduncDAO.java                (6) class      — implements GenelDAO
+│   ├── model/
+│   │   ├── Kitap.java                   (7) class POJO
+│   │   ├── Kullanici.java               (8) class + enum Rol
+│   │   └── OduncIslem.java              (9) class + enum Durum
+│   ├── ui/
+│   │   ├── common/
+│   │   │   ├── Refreshable.java        (10) interface — void refresh()
+│   │   │   └── LoginFrame.java         (11) class extends JFrame
+│   │   │                                    └─ BookshelfPanel (inner static class)
+│   │   ├── teacher/
+│   │   │   ├── OgretmenFrame.java      (12) class extends JFrame
+│   │   │   ├── KitapYonetimiPanel.java (13) class extends JPanel
+│   │   │   ├── OduncTakipPanel.java    (14) class extends JPanel
+│   │   │   ├── UyeKayitPanel.java      (15) class extends JPanel
+│   │   │   └── RaporlamaPanel.java     (16) class extends JPanel
+│   │   └── student/
+│   │       ├── OgrenciFrame.java       (17) class extends JFrame
+│   │       ├── OgrenciProfilPanel.java (18) class extends JPanel
+│   │       └── OgrenciKatalogPanel.java(19) class extends JPanel
+│   ├── report/
+│   │   └── ReportExporter.java         (20) class — TXT/CSV export
+│   └── util/
+│       └── UITheme.java                (21) class — renk/font fabrikası
+├── calistir.bat    ← Windows için çalıştır
+└── calistir.sh     ← Linux/Mac için çalıştır
+
+ADIM 1 — SQLite JDBC JAR İNDİR
+--------------------------------
+https://github.com/xerial/sqlite-jdbc/releases
+→ En son sqlite-jdbc-x.x.x.jar dosyasını indir
+→ lib/ klasörüne koy, adını sqlite-jdbc.jar yap
+
+ADIM 2 — DERLE VE ÇALIŞTIR
+----------------------------
+Windows : calistir.bat dosyasına çift tıkla
+Linux   : chmod +x calistir.sh && ./calistir.sh
+
+ADIM 3 — GİRİŞ BİLGİLERİ
+--------------------------
+Öğretmen : kullanıcı=ogretmen  şifre=1234
+Öğrenci  : kullanıcı=101       şifre=ali101
+           kullanıcı=102       şifre=ayse102
+
+VERİTABANI
+-----------
+İlk çalıştırmada koykutuphane.db otomatik oluşur.
+Sıfırlamak için bu dosyayı sil ve tekrar çalıştır.
+
+NOT: Tüm işlemler internet gerektirmez.
